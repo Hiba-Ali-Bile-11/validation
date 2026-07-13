@@ -1,0 +1,23 @@
+
+services:
+  postgres:
+    container_name: postgres_validationJPA
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: emp_db
+    ports:
+      - "5432:5432"
+  pgadmin:
+    container_name: pgadmin4_validationJPA
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: hiba@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: hiba
+    ports:
+      - "9090:80"
+    depends_on:
+        - postgres
